@@ -1,0 +1,27 @@
+/* @theme future */
+@import 'default';
+/* Change these variables and replace docs/assets/logo/logo.svg; rebuild. */
+:root {
+  --fm-bg: #101d30;
+  --fm-fg: #eef4fc;
+  --fm-accent: #57dcc0;
+  --fm-font: 'Segoe UI', Arial, sans-serif;
+}
+section {
+  background: var(--fm-bg); color: var(--fm-fg);
+  font-family: var(--fm-font); font-size: 28px;
+  padding: 68px 76px; line-height: 1.35;
+  background-image: url('assets/logo/logo.svg');
+  background-repeat: no-repeat; background-size: 125px 40px;
+  background-position: right 45px top 22px;
+}
+h1 { color: var(--fm-accent); font-size: 52px; }
+h2 { color: var(--fm-accent); font-size: 40px; }
+code { color: #153044; background: #e6f2fc; }
+pre { font-size: 21px; background: #e6f2fc; }
+pre code { background: transparent; }
+a { color: #8cead6; }
+footer, section::after { color: #adc0d7; font-size: 17px; }
+img { max-height: 390px; }
+table { font-size: 25px; color: #152b43; }
+section.lead h1 { font-size: 68px; }

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "future-web.fullname" . }}
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="en"><title>Future Makers</title><body><h1>{{ .Values.page.title | html }}</h1></body></html>

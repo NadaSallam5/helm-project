@@ -1,0 +1,11 @@
+replicaCount: 3
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 5
+page:
+  title: "Future Makers — PROD"

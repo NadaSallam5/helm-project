@@ -1,0 +1,18 @@
+{
+  "name": "helm-zero-to-production",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deck": "node scripts/build-deck.cjs",
+    "deck:pdf": "marp docs/slides.md --theme-set docs/themes/future.css --allow-local-files --pdf -o docs/slides.pdf",
+    "deck:pptx": "marp docs/slides.md --theme-set docs/themes/future.css --allow-local-files --pptx -o docs/slides.pptx",
+    "deck:personal": "node scripts/build-deck.cjs --theme personal",
+    "deck:corporate": "node scripts/build-deck.cjs --theme corporate",
+    "deck:preview": "node scripts/preview-deck.cjs",
+    "check:public": "node scripts/check-public-files.cjs"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.2.3",
+    "yaml": "2.8.1"
+  }
+}

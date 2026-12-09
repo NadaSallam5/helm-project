@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: learner-web
+  labels:
+    app.kubernetes.io/instance: challenge
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: learner-web
+  template:
+    metadata:
+      labels:
+        app: learner-web
+        app.kubernetes.io/instance: challenge
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28.0-alpine
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi

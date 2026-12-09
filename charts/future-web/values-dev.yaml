@@ -1,0 +1,11 @@
+replicaCount: 1
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+autoscaling:
+  enabled: false
+  minReplicas: 3
+  maxReplicas: 5
+page:
+  title: "Future Makers — DEV"

@@ -1,0 +1,3 @@
+const repo=process.env.GITOPS_REPO_URL, revision=process.env.GITOPS_REVISION;
+if(!repo || !repo.startsWith('https://') || !/^[a-f0-9]{40}$/i.test(revision||''))throw Error('Set HTTPS GITOPS_REPO_URL and full 40-character GITOPS_REVISION');
+console.log('apiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: future-makers-web\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: '+JSON.stringify(repo)+'\n    targetRevision: '+JSON.stringify(revision)+'\n    path: charts/future-web\n    helm:\n      releaseName: gitops\n      valueFiles:\n        - values-dev.yaml\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: fm-gitops\n  syncPolicy:\n    syncOptions:\n      - CreateNamespace=true');

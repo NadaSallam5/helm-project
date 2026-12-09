@@ -1,0 +1,11 @@
+replicaCount: 2
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+autoscaling:
+  enabled: false
+  minReplicas: 3
+  maxReplicas: 5
+page:
+  title: "Future Makers — TEST"

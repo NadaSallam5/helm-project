@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plain-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: plain-web
+  template:
+    metadata:
+      labels:
+        app: plain-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28.0-alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi

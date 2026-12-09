@@ -1,0 +1,6 @@
+apiVersion: v2
+name: learner-web
+description: Complete this chart during the independent challenge
+type: application
+version: 0.1.0
+appVersion: "1.28.0"

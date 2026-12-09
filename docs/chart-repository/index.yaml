@@ -1,0 +1,15 @@
+apiVersion: v1
+entries:
+  future-web:
+  - apiVersion: v2
+    appVersion: 1.28.0
+    created: "2026-12-03T13:39:56.1421243+02:00"
+    description: A small Nginx chart for learning Helm
+    digest: 38d671458244e56721af2a54dc4bc7c553c534a9cca3511477df0a8227942a4f
+    kubeVersion: '>=1.31.0-0 <1.35.0-0'
+    name: future-web
+    type: application
+    urls:
+    - http://127.0.0.1:8879/future-web-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-12-03T13:39:56.1409992+02:00"
