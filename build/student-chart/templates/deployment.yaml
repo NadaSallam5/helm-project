@@ -5,7 +5,9 @@ metadata:
   labels:
     {{- include "learner-web.selectorLabels" . | nindent 4 }}
 spec:
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "learner-web.selectorLabels" . | nindent 6 }}
