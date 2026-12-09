@@ -1,23 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: learner-web
+  name: {{ include "learner-web.fullname" . }}
   labels:
-    app.kubernetes.io/instance: challenge
+    {{- include "learner-web.selectorLabels" . | nindent 4 }}
 spec:
-  replicas: 1
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: learner-web
+      {{- include "learner-web.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       labels:
-        app: learner-web
-        app.kubernetes.io/instance: challenge
+        {{- include "learner-web.selectorLabels" . | nindent 8 }}
     spec:
       containers:
         - name: web
-          image: nginx:1.28.0-alpine
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           ports:
             - name: http
               containerPort: 80
@@ -26,6 +25,4 @@ spec:
               path: /
               port: http
           resources:
-            requests:
-              cpu: 100m
-              memory: 128Mi
+            {{- toYaml .Values.resources | nindent 12 }}

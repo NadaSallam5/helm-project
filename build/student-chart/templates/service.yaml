@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: learner-web
+  name: {{ include "learner-web.fullname" . }}
   labels:
-    app.kubernetes.io/instance: challenge
+    {{- include "learner-web.selectorLabels" . | nindent 4 }}
 spec:
   selector:
-    app: learner-web
+    {{- include "learner-web.selectorLabels" . | nindent 4 }}
   ports:
     - name: http
       port: 80
