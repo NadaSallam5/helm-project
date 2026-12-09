@@ -1,5 +1,13 @@
 node_modules/
-build/
+# Ignore generated build files, but track challenge work
+/build/*
+!/build/student-chart/
+!/build/student-chart/**
+!/build/student-dev.yaml
+!/build/student-prod.yaml
+!/build/student-history.txt
+!/build/student-status.txt
+!/build/reflection.md
 *.log
 .DS_Store
 .env

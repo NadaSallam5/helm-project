@@ -1,0 +1,9 @@
+# TODO: connect these inputs to the templates.
+replicaCount: 1
+image:
+  repository: nginx
+  tag: "1.28.0-alpine"
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
